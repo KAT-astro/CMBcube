@@ -228,10 +228,10 @@ function selectMode() {
     img.src=url;img.alt=title;
     const caption=document.createElement("figcaption");
     caption.textContent=faces[key].label+" · "+title;
-    if(asset==="satellite") caption.append(document.createElement("br"),"画像提供：JAXA");
     figure.append(img,caption);gallery.append(figure);
   }
-  byId("credit").textContent=level==="hard"?"偏光地図：ESA and the Planck Collaboration（Planck PR3）":"宇宙の歴史：NASA / WMAP Science Team　CMB全天図：ESA / Planck Collaboration";
+  byId("easy-credit").hidden=level!=="easy";
+  byId("hard-credit").hidden=level!=="hard";
   selectFace("F");yaw=homeYaw;pitch=homePitch;shuffle();
 }
 document.querySelectorAll(".settings input").forEach(input=>input.addEventListener("change",selectMode));
