@@ -138,7 +138,7 @@ function play(key,sign,undo=false) {
   selectFace(key);
   if(finished){started=performance.now()-elapsed;finished=false}
   if(started===null) started=performance.now();
-  byId("status").textContent="プレイ中";
+  byId("status").textContent="";
   const current={axis:faces[key].normal,sign,start:performance.now(),duration:matchMedia("(prefers-reduced-motion: reduce)").matches?1:170};
   motion=current;updateStats();
   function animate() {
@@ -163,7 +163,7 @@ function shuffle() {
   }
   if(solved()) applyTurn("U",1);
   started=null;elapsed=0;finished=false;history=[];
-  byId("status").textContent="準備完了";draw();updateStats();
+  byId("status").textContent="";draw();updateStats();
 }
 for(const [key,face] of Object.entries(faces)) {
   const button=document.createElement("button");button.className="face";
