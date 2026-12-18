@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12151b"><title>CMBキューブ | 宇宙の絵合わせ</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>CMB CUBE</div><button id="help" class="quiet">ⓘ 遊び方</button></header>
+<main><div class="heading"><div><div class="eyebrow"><b></b> 3D PICTURE PUZZLE</div><h1>宇宙の絵合わせ<span>.</span></h1></div></div>
+<div class="settings">
+<fieldset><legend>難易度</legend><label><input type="radio" name="level" value="easy" checked><span>かんたん</span></label><label><input type="radio" name="level" value="hard"><span>むずかしい</span></label></fieldset>
+<fieldset><legend>サイズ</legend><label><input type="radio" name="size" value="2" checked><span>2 × 2</span></label><label><input type="radio" name="size" value="3"><span>3 × 3</span></label></fieldset>
+</div>
+<div class="game"><section class="stage" aria-label="プレイ画面"><div class="stage-top"><span class="status" role="status" id="status">準備完了</span><button id="camera" class="view" title="視点を戻す" aria-label="視点を戻す">⌖</button></div>
+<canvas id="cube" aria-label="絵柄キューブ。面をタップして回転、ドラッグで視点を変更"></canvas>
+<div class="stage-foot">ドラッグで視点を変更 · タップで面を回転</div></section>
+<aside><div class="stats"><div><span>タイム</span><strong id="time">00:00</strong></div><div><span>手数</span><strong id="count">0</strong></div></div>
+<div class="controls"><h2>面を回す</h2><div class="direction" aria-label="回転方向"><button id="cw" aria-pressed="true">↻ 時計回り</button><button id="ccw" aria-pressed="false">↺ 反時計回り</button></div><div id="faces"></div></div>
+<div class="actions"><button id="shuffle" class="primary">シャッフル</button><button id="undo" class="undo" disabled>↶　1手戻す</button><button id="reference" class="undo">完成図を見る</button></div></aside></div>
+<footer><span><kbd>U</kbd> <kbd>D</kbd> <kbd>L</kbd> <kbd>R</kbd> <kbd>F</kbd> <kbd>B</kbd>　面を回す</span><span><kbd>Shift</kbd> + 面キー　逆回転</span></footer>
+</main>
+<dialog id="guide"><h2>遊び方</h2><p>キューブを回して、6面すべての絵を完成させよう。「完成図を見る」でお手本を確認できます。</p><p>面をタップするか、面ボタンで90度ずつ回転します。時計回りは、回す面を正面から見た向きです。</p><p>ドラッグで裏側を確認できます。キーボードでは Shift と面キーを一緒に押すと逆回転します。</p><p>難易度やサイズを変えると新しい問題になります。最初の1手で計測が始まります。</p><form method="dialog"><button class="primary">閉じる</button></form></dialog>
+<dialog id="model"><h2>6面の完成図</h2><div id="gallery"></div><p id="credit"></p><form method="dialog"><button class="primary">閉じる</button></form></dialog>
+<script src="game.js"></script></body></html>
