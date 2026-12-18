@@ -21,7 +21,7 @@ function frame(key) {
   return {normal,down,right:cross(normal,down)};
 }
 const patterns={
-  easy:{U:["timeline","宇宙の歴史"],F:["satellite","観測衛星"],R:["blue","青い偏光模様"],B:["red","赤い偏光模様"],L:["litebird","LiteBIRD"],D:["cmb","CMB全天図"]},
+  easy:{U:["timeline","宇宙の歴史"],F:["satellite","LiteBIRD衛星"],R:["blue","青い偏光模様"],B:["red","赤い偏光模様"],L:["litebird","LiteBIRD"],D:["cmb","CMB全天図"]},
   hard:{U:["q30","Q · 30 GHz"],F:["q100","Q · 100 GHz"],R:["q353","Q · 353 GHz"],D:["u30","U · 30 GHz"],B:["u100","U · 100 GHz"],L:["u353","U · 353 GHz"]}
 };
 let level="easy",size=2;
@@ -215,6 +215,7 @@ canvas.onpointerup=e=>{
 canvas.onpointercancel=()=>{drag=null};
 function selectMode() {
   level=document.querySelector('input[name="level"]:checked').value;
+  byId("satellite-credit").hidden=level!=="easy";
   size=Number(document.querySelector('input[name="size"]:checked').value);
   const gallery=byId("gallery");
   gallery.replaceChildren();
@@ -226,7 +227,9 @@ function selectMode() {
     const figure=document.createElement("figure"),img=document.createElement("img");
     img.src=url;img.alt=title;
     const caption=document.createElement("figcaption");
-    caption.textContent=faces[key].label+" · "+title;figure.append(img,caption);gallery.append(figure);
+    caption.textContent=faces[key].label+" · "+title;
+    if(asset==="satellite") caption.append(document.createElement("br"),"画像提供：JAXA");
+    figure.append(img,caption);gallery.append(figure);
   }
   byId("credit").textContent=level==="hard"?"偏光地図：ESA and the Planck Collaboration（Planck PR3）":"宇宙の歴史：NASA / WMAP Science Team　CMB全天図：ESA / Planck Collaboration";
   selectFace("F");yaw=homeYaw;pitch=homePitch;shuffle();

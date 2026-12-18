@@ -11,7 +11,7 @@
 </div>
 <div class="game"><section class="stage" aria-label="プレイ画面"><div class="stage-top"><span class="status" role="status" id="status"></span><button id="camera" class="view" title="視点を戻す" aria-label="視点を戻す">⌖</button></div>
 <canvas id="cube" aria-label="絵柄キューブ。面をタップして回転、ドラッグで視点を変更"></canvas>
-<div class="stage-foot">ドラッグで視点を変更 · タップで面を回転</div></section>
+<div class="stage-foot">ドラッグで視点を変更 · タップで面を回転<div id="satellite-credit">LiteBIRD衛星の画像提供：JAXA</div></div></section>
 <aside><div class="stats"><div><span>タイム</span><strong id="time">00:00</strong></div><div><span>手数</span><strong id="count">0</strong></div></div>
 <div class="controls"><h2 id="face-label">面を押して回す</h2><div id="faces" role="group" aria-labelledby="face-label"></div><div class="direction"><button id="cw">↻ 時計回り</button><button id="ccw">↺ 反時計回り</button></div></div>
 <div class="actions"><button id="shuffle" class="primary">シャッフル</button><button id="undo" class="undo" disabled>↶　1手戻す</button><button id="reference" class="undo">完成図を見る</button></div></aside></div>
@@ -19,4 +19,4 @@
 </main>
 <dialog id="guide"><h2>遊び方</h2><p>キューブを回して、6面すべての絵を完成させよう。「完成図を見る」でお手本を確認できます。</p><p>面ボタンを押すと、その面が時計回りに90度回ります。「時計回り」「反時計回り」は、オレンジ色の枠で示された面を回します。回転の向きは、その面を正面から見た向きです。</p><p>キューブの面を直接タップするか、面キーを押しても時計回りに回せます。Shift と面キーを一緒に押すと逆回転します。ドラッグで裏側を確認できます。</p><p>難易度やサイズを変えると新しい問題になります。最初の1手で計測が始まります。</p><form method="dialog"><button class="primary">閉じる</button></form></dialog>
 <dialog id="model"><h2>6面の完成図</h2><div id="gallery"></div><p id="credit"></p><form method="dialog"><button class="primary">閉じる</button></form></dialog>
-<script src="game.js?v=face-turn"></script></body></html>
+<script src="game.js?v=satellite-credit"></script></body></html>
