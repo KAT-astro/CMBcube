@@ -7,6 +7,9 @@ aside{padding:24px;background:#102b52;display:flex;flex-direction:column;gap:22p
 .direction button{flex:1;border:1px solid #6685af;border-radius:8px;font-size:.93rem;font-weight:600;padding:10px 2px;background:#224c83;color:#fff}
 .direction button:hover:enabled{background:#3064a1}
 .direction button:active:enabled{background:#3974b7}
+.direction button[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#251507}
+.direction button[aria-pressed="true"]:hover:enabled{background:#ffc274}
+.direction button[aria-pressed="false"] .chosen{display:none}
 .face[aria-pressed=true]{background:#50331f;border-color:var(--orange);color:#ffd29b;box-shadow:inset 0 0 0 1px var(--orange)}
 header nav{display:flex;align-items:center;gap:16px}header a{color:#ffca84;font-weight:650;text-underline-offset:3px}
 header a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}

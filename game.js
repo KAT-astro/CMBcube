@@ -62,6 +62,7 @@ const canvas=byId("cube"), ctx=canvas.getContext("2d");
 const homeYaw=.65, homePitch=.47;
 let yaw=homeYaw,pitch=homePitch,hitFaces=[],motion=null,started=null,elapsed=0,finished=false,history=[];
 let selectedFace="F";
+let turnDirection=1;
 function roundedQuad(points,fraction) {
   const toward=(a,b)=>a.map((n,i)=>n+(b[i]-n)*fraction);
   ctx.beginPath();
@@ -171,7 +172,7 @@ for(const [key,face] of Object.entries(faces)) {
   const button=document.createElement("button");button.className="face";
   button.innerHTML='<b>'+key+'</b><small>'+face.label+'</small>';
   button.dataset.face=key;
-  button.onclick=()=>play(key,1);byId("faces").append(button);
+  button.onclick=()=>play(key,turnDirection);byId("faces").append(button);
 }
 function selectFace(key) {
   selectedFace=key;
@@ -179,15 +180,21 @@ function selectFace(key) {
     button.setAttribute("aria-pressed",button.dataset.face===key);
   }
 }
-byId("cw").onclick=()=>play(selectedFace,1);
-byId("ccw").onclick=()=>play(selectedFace,-1);
+function turnSelectedFace(sign) {
+  turnDirection=sign;
+  byId("cw").setAttribute("aria-pressed",sign===1);
+  byId("ccw").setAttribute("aria-pressed",sign===-1);
+  play(selectedFace,sign);
+}
+byId("cw").onclick=()=>turnSelectedFace(1);
+byId("ccw").onclick=()=>turnSelectedFace(-1);
 byId("shuffle").onclick=shuffle;byId("undo").onclick=undoTurn;
 byId("camera").onclick=()=>{yaw=homeYaw;pitch=homePitch;draw()};
 byId("help").onclick=()=>byId("guide").showModal();
 window.addEventListener("keydown",e=>{
   if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||document.querySelector("dialog[open]"))return;
   const key=e.key.toUpperCase();
-  if(Object.hasOwn(faces,key)){e.preventDefault();play(key,e.shiftKey?-1:1)}
+  if(Object.hasOwn(faces,key)){e.preventDefault();play(key,e.shiftKey?-turnDirection:turnDirection)}
 });
 let drag=null;
 canvas.onpointerdown=e=>{
@@ -208,7 +215,7 @@ canvas.onpointerup=e=>{
   if(!drag||e.pointerId!==drag.id)return;
   if(!drag.moved){const r=canvas.getBoundingClientRect();
     const hit=hitFaces.slice().reverse().find(f=>inside(f.quad,e.clientX-r.left,e.clientY-r.top));
-    if(hit)play(hit.key,1);
+    if(hit)play(hit.key,turnDirection);
   }
   drag=null;
 };
