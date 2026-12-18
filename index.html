@@ -16,7 +16,8 @@
 <canvas id="cube" aria-label="絵柄キューブ。面をタップして回転、ドラッグで視点を変更"></canvas>
 <div class="stage-foot">ドラッグで視点を変更 · タップで面を回転</div></section>
 <aside><div class="stats"><div><span>タイム</span><strong id="time">00:00</strong></div><div><span>手数</span><strong id="count">0</strong></div></div>
-<div class="controls"><div class="direction" role="group" aria-label="回転方向"><button id="cw" aria-pressed="true">↻ 時計回り</button><button id="ccw" aria-pressed="false">↺ 反時計回り</button></div>
+<div class="controls"><h2 id="direction-label">回す方向を選ぶ</h2>
+<div class="direction" role="group" aria-labelledby="direction-label"><button id="cw" aria-pressed="true">↻ 時計回り</button><button id="ccw" aria-pressed="false">↺ 反時計回り</button></div>
 <h2 id="face-label">面を押して回す</h2><div id="faces" role="group" aria-labelledby="face-label"></div></div>
 <div class="actions"><button id="shuffle" class="primary">シャッフル</button><button id="undo" class="undo" disabled>↶　1手戻す</button><button id="reference" class="undo">完成図を見る</button></div></aside></div>
 </main>
