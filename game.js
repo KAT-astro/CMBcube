@@ -222,7 +222,6 @@ canvas.onpointerup=e=>{
 canvas.onpointercancel=()=>{drag=null};
 function selectMode() {
   level=document.querySelector('input[name="level"]:checked').value;
-  byId("satellite-credit").hidden=level!=="easy";
   size=Number(document.querySelector('input[name="size"]:checked').value);
   const gallery=byId("gallery");
   gallery.replaceChildren();
