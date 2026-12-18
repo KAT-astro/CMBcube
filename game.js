@@ -61,7 +61,6 @@ function solved() {
 const canvas=byId("cube"), ctx=canvas.getContext("2d");
 const homeYaw=.65, homePitch=.47;
 let yaw=homeYaw,pitch=homePitch,hitFaces=[],motion=null,started=null,elapsed=0,finished=false,history=[];
-let selectedFace="F";
 let turnDirection=1;
 function roundedQuad(points,fraction) {
   const toward=(a,b)=>a.map((n,i)=>n+(b[i]-n)*fraction);
@@ -133,7 +132,6 @@ function updateStats() {
   byId("count").textContent=history.length;
   byId("undo").disabled=history.length===0||!!motion;
   const locked=finished||!!motion;
-  byId("cw").disabled=byId("ccw").disabled=locked;
   for(const button of byId("faces").children) button.disabled=locked;
 }
 function play(key,sign,undo=false) {
@@ -175,19 +173,17 @@ for(const key of Object.keys(faces)) {
   button.onclick=()=>play(key,turnDirection);byId("faces").append(button);
 }
 function selectFace(key) {
-  selectedFace=key;
   for(const button of byId("faces").children) {
     button.setAttribute("aria-pressed",button.dataset.face===key);
   }
 }
-function turnSelectedFace(sign) {
+function setTurnDirection(sign) {
   turnDirection=sign;
   byId("cw").setAttribute("aria-pressed",sign===1);
   byId("ccw").setAttribute("aria-pressed",sign===-1);
-  play(selectedFace,sign);
 }
-byId("cw").onclick=()=>turnSelectedFace(1);
-byId("ccw").onclick=()=>turnSelectedFace(-1);
+byId("cw").onclick=()=>setTurnDirection(1);
+byId("ccw").onclick=()=>setTurnDirection(-1);
 byId("shuffle").onclick=shuffle;byId("undo").onclick=undoTurn;
 byId("camera").onclick=()=>{yaw=homeYaw;pitch=homePitch;draw()};
 byId("help").onclick=()=>byId("guide").showModal();
