@@ -131,7 +131,9 @@ function updateStats() {
   byId("time").textContent=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,"0")).join(":");
   byId("count").textContent=history.length;
   byId("undo").disabled=history.length===0||!!motion;
-  byId("cw").disabled=byId("ccw").disabled=finished||!!motion;
+  const locked=finished||!!motion;
+  byId("cw").disabled=byId("ccw").disabled=locked;
+  for(const button of byId("faces").children) button.disabled=locked;
 }
 function play(key,sign,undo=false) {
   if(motion || (finished && !undo)) return;
@@ -169,7 +171,7 @@ for(const [key,face] of Object.entries(faces)) {
   const button=document.createElement("button");button.className="face";
   button.innerHTML='<b>'+key+'</b><small>'+face.label+'</small>';
   button.dataset.face=key;
-  button.onclick=()=>selectFace(key);byId("faces").append(button);
+  button.onclick=()=>play(key,1);byId("faces").append(button);
 }
 function selectFace(key) {
   selectedFace=key;
