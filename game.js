@@ -60,7 +60,8 @@ function solved() {
 }
 const canvas=byId("cube"), ctx=canvas.getContext("2d");
 const homeYaw=.65, homePitch=.47;
-let yaw=homeYaw,pitch=homePitch,hitFaces=[],motion=null,started=null,elapsed=0,finished=false,history=[],direction=1;
+let yaw=homeYaw,pitch=homePitch,hitFaces=[],motion=null,started=null,elapsed=0,finished=false,history=[];
+let selectedFace="F";
 function roundedQuad(points,fraction) {
   const toward=(a,b)=>a.map((n,i)=>n+(b[i]-n)*fraction);
   ctx.beginPath();
@@ -130,9 +131,11 @@ function updateStats() {
   byId("time").textContent=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,"0")).join(":");
   byId("count").textContent=history.length;
   byId("undo").disabled=history.length===0||!!motion;
+  byId("cw").disabled=byId("ccw").disabled=finished||!!motion;
 }
 function play(key,sign,undo=false) {
   if(motion || (finished && !undo)) return;
+  selectFace(key);
   if(finished){started=performance.now()-elapsed;finished=false}
   if(started===null) started=performance.now();
   byId("status").textContent="プレイ中";
@@ -165,19 +168,24 @@ function shuffle() {
 for(const [key,face] of Object.entries(faces)) {
   const button=document.createElement("button");button.className="face";
   button.innerHTML='<b>'+key+'</b><small>'+face.label+'</small>';
-  button.onclick=()=>play(key,direction);byId("faces").append(button);
+  button.dataset.face=key;
+  button.onclick=()=>selectFace(key);byId("faces").append(button);
 }
-function setDirection(sign) {
-  direction=sign;byId("cw").setAttribute("aria-pressed",sign===1);byId("ccw").setAttribute("aria-pressed",sign===-1);
+function selectFace(key) {
+  selectedFace=key;
+  for(const button of byId("faces").children) {
+    button.setAttribute("aria-pressed",button.dataset.face===key);
+  }
 }
-byId("cw").onclick=()=>setDirection(1);byId("ccw").onclick=()=>setDirection(-1);
+byId("cw").onclick=()=>play(selectedFace,1);
+byId("ccw").onclick=()=>play(selectedFace,-1);
 byId("shuffle").onclick=shuffle;byId("undo").onclick=undoTurn;
 byId("camera").onclick=()=>{yaw=homeYaw;pitch=homePitch;draw()};
 byId("help").onclick=()=>byId("guide").showModal();
 window.addEventListener("keydown",e=>{
   if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||document.querySelector("dialog[open]"))return;
   const key=e.key.toUpperCase();
-  if(Object.hasOwn(faces,key)){e.preventDefault();play(key,e.shiftKey?-direction:direction)}
+  if(Object.hasOwn(faces,key)){e.preventDefault();play(key,e.shiftKey?-1:1)}
 });
 let drag=null;
 canvas.onpointerdown=e=>{
@@ -198,7 +206,7 @@ canvas.onpointerup=e=>{
   if(!drag||e.pointerId!==drag.id)return;
   if(!drag.moved){const r=canvas.getBoundingClientRect();
     const hit=hitFaces.slice().reverse().find(f=>inside(f.quad,e.clientX-r.left,e.clientY-r.top));
-    if(hit)play(hit.key,direction);
+    if(hit)play(hit.key,1);
   }
   drag=null;
 };
@@ -219,7 +227,7 @@ function selectMode() {
     caption.textContent=faces[key].label+" · "+title;figure.append(img,caption);gallery.append(figure);
   }
   byId("credit").textContent=level==="hard"?"偏光地図：ESA and the Planck Collaboration（Planck PR3）":"宇宙の歴史：NASA / WMAP Science Team　CMB全天図：ESA / Planck Collaboration";
-  yaw=homeYaw;pitch=homePitch;shuffle();
+  selectFace("F");yaw=homeYaw;pitch=homePitch;shuffle();
 }
 document.querySelectorAll(".settings input").forEach(input=>input.addEventListener("change",selectMode));
 byId("reference").onclick=()=>byId("model").showModal();
