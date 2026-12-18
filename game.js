@@ -1,11 +1,11 @@
 "use strict";
 const faces = {
-  U: { label: "上面", color: "#f3efd7", normal: [0,1,0] },
-  R: { label: "右面", color: "#f16457", normal: [1,0,0] },
-  F: { label: "前面", color: "#55cda2", normal: [0,0,1] },
-  D: { label: "下面", color: "#f3c950", normal: [0,-1,0] },
-  L: { label: "左面", color: "#f6a154", normal: [-1,0,0] },
-  B: { label: "背面", color: "#5c98ed", normal: [0,0,-1] }
+  U: { color: "#f3efd7", normal: [0,1,0] },
+  R: { color: "#f16457", normal: [1,0,0] },
+  F: { color: "#55cda2", normal: [0,0,1] },
+  D: { color: "#f3c950", normal: [0,-1,0] },
+  L: { color: "#f6a154", normal: [-1,0,0] },
+  B: { color: "#5c98ed", normal: [0,0,-1] }
 };
 const byId = id => document.getElementById(id);
 const dot = (a,b) => a.reduce((sum,n,i) => sum+n*b[i],0);
@@ -168,9 +168,9 @@ function shuffle() {
   started=null;elapsed=0;finished=false;history=[];
   byId("status").textContent="";draw();updateStats();
 }
-for(const [key,face] of Object.entries(faces)) {
+for(const key of Object.keys(faces)) {
   const button=document.createElement("button");button.className="face";
-  button.innerHTML='<b>'+key+'</b><small>'+face.label+'</small>';
+  button.textContent=key;
   button.dataset.face=key;
   button.onclick=()=>play(key,turnDirection);byId("faces").append(button);
 }
@@ -226,7 +226,7 @@ function selectMode() {
   size=Number(document.querySelector('input[name="size"]:checked').value);
   const gallery=byId("gallery");
   gallery.replaceChildren();
-  for(const [key,[asset,title]] of Object.entries(patterns[level])) {
+  for(const [asset,title] of Object.values(patterns[level])) {
     const url="assets/"+asset+".webp";
     if(!textures.has(asset)) {
       const image=new Image();image.onload=draw;image.src=url;textures.set(asset,image);
@@ -234,7 +234,7 @@ function selectMode() {
     const figure=document.createElement("figure"),img=document.createElement("img");
     img.src=url;img.alt=title;
     const caption=document.createElement("figcaption");
-    caption.textContent=faces[key].label+" · "+title;
+    caption.textContent=title;
     figure.append(img,caption);gallery.append(figure);
   }
   byId("easy-credit").hidden=level!=="easy";
